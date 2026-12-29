@@ -1,6 +1,276 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Ju3060TI Cyberpunk License</title>
-<style>body{background:#060b14;color:#d6f3ff;font-family:monospace;max-width:820px;margin:2rem auto;padding:1.5rem;border:1px solid #00e5ff;box-shadow:0 0 20px #00e5ff44}h1,h2{color:#00e5ff;text-shadow:0 0 8px #00e5ff88}</style></head>
-<body><h1>JU3060TI // GENERAL LICENSE (c) 2026</h1>
-<p>Default license for all Ju3060TI repositories unless another license file exists.</p>
-<p><b>EN/DE:</b> Personal use, study, credited showcases &amp; renamed non-commercial forks OK. Corporate releases, paywalls, mirrors &amp; false authorship FORBIDDEN. No warranty.</p>
-<script>console.log("Ju3060TI Cyberpunk License loaded");</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ju3060TI General License (JGL-1.0)</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131822;
+      --surface-alt: #1a2130;
+      --border: #2a3447;
+      --text: #eef2f8;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.1);
+      --red: #fb7185;
+      --red-soft: rgba(251, 113, 133, 0.1);
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 2.5rem 1rem 4rem;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #151c2c 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .wrapper { max-width: 900px; margin: 0 auto; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem 2.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .badge.default {
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--amber);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    h1 { margin: 0 0 0.5rem; font-size: 2rem; letter-spacing: -0.025em; }
+    .lead { color: var(--muted); margin: 0 0 1.25rem; font-size: 1rem; }
+    .notice-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.94rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+    .nav-pills { display: flex; gap: 0.5rem; }
+    .nav-pills a, .copy-btn {
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .nav-pills a:hover, .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    section { margin-bottom: 2.75rem; }
+    h2 {
+      font-size: 1.45rem;
+      margin: 0 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .block {
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.1rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .block.allow { border-left: 4px solid var(--green); background: linear-gradient(90deg, var(--green-soft), var(--surface-alt) 35%); }
+    .block.credit { border-left: 4px solid var(--accent); background: linear-gradient(90deg, var(--accent-soft), var(--surface-alt) 35%); }
+    .block.forbid { border-left: 4px solid var(--red); background: linear-gradient(90deg, var(--red-soft), var(--surface-alt) 35%); }
+    h3 { margin: 0 0 0.6rem; font-size: 1.02rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .block.allow h3 { color: var(--green); }
+    .block.credit h3 { color: var(--accent); }
+    .block.forbid h3 { color: var(--red); }
+    ul { margin: 0; padding-left: 1.25rem; }
+    li { margin-bottom: 0.55rem; }
+    li:last-child { margin-bottom: 0; }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.4rem;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+    .disclaimer {
+      margin-top: 1.25rem;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 1.5rem 1.25rem; }
+      h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <div class="badge-row">
+        <span class="badge">JGL-1.0</span>
+        <span class="badge default">Global Default License</span>
+      </div>
+
+      <h1>Ju3060TI General License</h1>
+      <p class="lead">
+        Copyright &copy; 2026 <strong>Ju3060TI</strong>. All rights reserved unless explicitly granted below.
+      </p>
+
+      <div class="notice-box">
+        <strong>Universal Scope / Geltungsbereich:</strong><br />
+        This license automatically applies to <strong>all</strong> repositories, mods, resource packs, scripts, tools, and files published by <strong>Ju3060TI</strong> unless a separate <code>LICENSE</code> file is present inside that specific project.<br />
+        <em>Diese Lizenz gilt automatisch für <strong>alle</strong> Repositories, Mods, Ressourcenpakete, Skripte, Tools und Dateien von <strong>Ju3060TI</strong>, sofern im jeweiligen Projekt keine eigene <code>LICENSE</code>-Datei hinterlegt ist.</em>
+      </div>
+
+      <div class="toolbar">
+        <nav class="nav-pills">
+          <a href="#en">English Version</a>
+          <a href="#de">Deutsche Version</a>
+        </nav>
+        <button class="copy-btn" onclick="copyHeader()">Copy LICENSE Snippet</button>
+      </div>
+
+      <!-- ENGLISH -->
+      <section id="en">
+        <h2>English</h2>
+
+        <div class="block allow">
+          <h3>1. You May (Permissions)</h3>
+          <ul>
+            <li><strong>Personal &amp; Educational Use:</strong> Download, install, inspect, study, and use any Ju3060TI project privately, in single-player, on public/private servers, and inside free modpacks.</li>
+            <li><strong>Content Creation &amp; Monetization:</strong> Feature, showcase, or use the project in YouTube videos, Shorts, TikToks, livestreams, and screenshots (monetized or non-monetized), provided you follow the credit rules below.</li>
+            <li><strong>Non-Commercial Forks &amp; Modifications:</strong> Modify, adapt, or fork the source code or assets for personal or non-commercial community use, strictly subject to the naming and credit rules below.</li>
+          </ul>
+        </div>
+
+        <div class="block credit">
+          <h3>2. Required Credit (Attribution)</h3>
+          <ul>
+            <li><strong>For Content Creators (Videos, Streams, Clips):</strong> You must either clearly mention the project name in your video/stream <strong>or</strong> place a direct, clickable link to the official Modrinth, CurseForge, or GitHub page in the video/stream description.</li>
+            <li><strong>For Modders, Forks &amp; Derivative Works:</strong>
+              <ul>
+                <li>Your modified version <strong>must</strong> use a completely new, distinct project name (do not use the original name).</li>
+                <li>You <strong>must</strong> prominently state on your project page and in your files: <em>"Modified version based on [Original Project Name] by Ju3060TI"</em>.</li>
+                <li>You <strong>must</strong> include a direct link back to the original official release page or GitHub repository.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="block forbid">
+          <h3>3. You May Not (Strict Prohibitions)</h3>
+          <ul>
+            <li><strong>No Commercial Exploitation:</strong> Commercial company releases, paid mods/plugins/packs derived from this work, or commercial redistribution are strictly prohibited.</li>
+            <li><strong>No Paywalls, Ad-Gates or Link Shorteners:</strong> You may not sell this project or lock downloads behind paywalls (e.g., Patreon, Ko-fi tiers), ad-gates (e.g., Linkvertise, AdFly), or paid link shorteners.</li>
+            <li><strong>No Unmodified Re-Uploads or Mirrors:</strong> Re-uploading unmodified files, JARs, or ZIPs to third-party websites, launchers, or file mirrors is forbidden. Always link to the official release page instead.</li>
+            <li><strong>No False Authorship or Misrepresentation:</strong> You may not claim to be the creator of the original work, remove copyright notices, or falsely claim that you inspired the original project.</li>
+          </ul>
+        </div>
+
+        <div class="disclaimer">
+          <strong>4. Disclaimer &amp; Termination:</strong> All software, code, and assets are provided <em>"as is"</em>, without warranty of any kind, express or implied. Any violation of these terms automatically terminates your rights under this license.
+        </div>
+      </section>
+
+      <!-- DEUTSCH -->
+      <section id="de">
+        <h2>Deutsch</h2>
+
+        <div class="block allow">
+          <h3>1. Du darfst (Erlaubnisse)</h3>
+          <ul>
+            <li><strong>Privatnutzung &amp; Lernen:</strong> Jedes Projekt von Ju3060TI herunterladen, installieren, einsehen, daraus lernen sowie privat, im Singleplayer, auf Servern und in kostenlosen Modpacks nutzen.</li>
+            <li><strong>Content Creation &amp; Monetarisierung:</strong> Das Projekt in YouTube-Videos, Shorts, TikToks, Livestreams und Screenshots zeigen oder verwenden (monetarisiert oder nicht), sofern die untenstehenden Credit-Regeln eingehalten werden.</li>
+            <li><strong>Nicht-kommerzielle Forks &amp; Anpassungen:</strong> Den Quellcode oder die Assets für private oder nicht-kommerzielle Zwecke anpassen oder forken, sofern die Namens- und Credit-Regeln unten strikt befolgt werden.</li>
+          </ul>
+        </div>
+
+        <div class="block credit">
+          <h3>2. Credit-Pflicht (Namensnennung)</h3>
+          <ul>
+            <li><strong>Für Content Creator (Videos, Streams, Clips):</strong> Du musst entweder den Projektnamen klar im Video/Stream nennen <strong>oder</strong> einen direkten Link zur offiziellen Modrinth-, CurseForge- oder GitHub-Seite in die Beschreibung packen.</li>
+            <li><strong>Für Modder, Forks &amp; abgeleitete Werke:</strong>
+              <ul>
+                <li>Deine modifizierte Version <strong>muss</strong> einen komplett neuen, eigenen Projektnamen tragen (nicht den Originalnamen verwenden).</li>
+                <li>Du <strong>musst</strong> gut sichtbar auf der Projektseite und in den Dateien angeben: <em>„Modifizierte Version basierend auf [Originaler Projektname] von Ju3060TI“</em>.</li>
+                <li>Du <strong>musst</strong> einen direkten Link zur offiziellen Originalseite oder zum GitHub-Repository setzen.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="block forbid">
+          <h3>3. Du darfst nicht (Strikte Verbote)</h3>
+          <ul>
+            <li><strong>Keine kommerzielle Nutzung:</strong> Kommerzielle Firmen-Releases, kostenpflichtige Mods/Plugins/Packs auf Basis dieser Arbeit oder kommerzieller Weitervertrieb sind strikt untersagt.</li>
+            <li><strong>Keine Paywalls, Ad-Gates oder Link-Shortener:</strong> Der Verkauf dieses Projekts sowie das Platzieren von Downloads hinter Paywalls (z. B. Patreon), Ad-Gates (z. B. Linkvertise) oder monetarisierten Link-Shortenern ist verboten.</li>
+            <li><strong>Keine unveränderten Re-Uploads oder Mirrors:</strong> Das erneute Hochladen unveränderter Dateien, JARs oder ZIPs auf Drittseiten oder File-Mirrors ist untersagt. Verlinke stattdessen immer auf die offizielle Release-Seite.</li>
+            <li><strong>Keine falsche Urheberschaft:</strong> Du darfst nicht behaupten, der Ersteller des Originalwerks zu sein, Copyright-Hinweise entfernen oder fälschlich behaupten, du hättest das Projekt inspiriert.</li>
+          </ul>
+        </div>
+
+        <div class="disclaimer">
+          <strong>4. Haftungsausschluss &amp; Erlöschen der Rechte:</strong> Sämtliche Software, Codes und Assets werden „wie besehen“ ohne jegliche ausdrückliche oder stillschweigende Gewährleistung bereitgestellt. Jeder Verstoß gegen diese Bedingungen führt zum automatischen Erlöschen deiner Nutzungsrechte unter dieser Lizenz.
+        </div>
+      </section>
+
+      <footer>
+        &copy; 2026 Ju3060TI &bull; Ju3060TI General License (JGL-1.0)
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    function copyHeader() {
+      const text = "Copyright (c) 2026 Ju3060TI\nLicensed under the Ju3060TI General License (JGL-1.0):\nhttps://github.io";
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy LICENSE Snippet', 2000);
+      });
+    }
+  </script>
+</body>
+</html>
